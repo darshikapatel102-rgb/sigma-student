@@ -1,0 +1,86 @@
+type WeeklyInsights = 
+ record {
+   bestDayOfWeek: text;
+   moodTrend: vec opt MoodScore;
+   totalHabitsCompleted: nat;
+ };
+type UserId = principal;
+type UpdateGoalRequest = 
+ record {
+   completed: bool;
+   goalId: nat;
+ };
+type Timestamp = int;
+type Student = 
+ record {
+   createdAt: Timestamp;
+   goals: vec Goal;
+   gradeLevel: text;
+   habitLog: vec HabitEntry;
+   id: UserId;
+   interests: vec Interest;
+   name: text;
+ };
+type MoodScore = nat;
+type Interest = 
+ variant {
+   beMoreConfident;
+   betterGrades;
+   communicationSkills;
+   improveFocus;
+   improveMemory;
+   leadershipSkills;
+   reduceStress;
+   timeManagement;
+ };
+type HabitKey = 
+ variant {
+   practicedCommunication;
+   readSomething;
+   reviewedNotes;
+   studiedToday;
+ };
+type HabitEntry = 
+ record {
+   date: text;
+   habits: vec HabitKey;
+   mood: opt MoodScore;
+ };
+type Goal = 
+ record {
+   completed: bool;
+   id: nat;
+   "text": text;
+ };
+type DailyTip = 
+ record {
+   category: Interest;
+   id: nat;
+   "text": text;
+ };
+type DailyCheckInRequest = 
+ record {
+   date: text;
+   habits: vec HabitKey;
+   mood: opt MoodScore;
+ };
+type CreateProfileRequest = 
+ record {
+   goals: vec text;
+   gradeLevel: text;
+   interests: vec Interest;
+   name: text;
+ };
+service : {
+  addGoal: ("text": text) -> (nat);
+  addTips: (newTips: vec DailyTip) -> (nat);
+  createProfile: (req: CreateProfileRequest) -> (Student);
+  dailyCheckIn: (req: DailyCheckInRequest) -> (bool);
+  getDailyTip: (dayOfYear: nat) -> (opt DailyTip) query;
+  getMyProfile: () -> (opt Student) query;
+  getStreak: (today: text) -> (nat) query;
+  getWeeklyInsights: (endDate: text) -> (opt WeeklyInsights) query;
+  seedTips: () -> (nat);
+  updateGoal: (req: UpdateGoalRequest) -> (bool);
+  updateProfile: (name: opt text, gradeLevel: opt text) -> (bool);
+}

@@ -1,0 +1,23 @@
+{
+  "overview": "A student self-improvement app that guides you from average to high-performing — with study hacks, communication guides, daily motivation, habit tracking, and personal development tips all in one place.",
+  "features": [
+    "Daily motivation cards based on your goals",
+    "Study hacks library: active recall, spaced repetition, focus techniques",
+    "Social & communication tips: talking to teachers, making friends, leading in class",
+    "Mindset section: building sigma/top student attitude",
+    "Daily habit tracker with streaks and calendar heatmap",
+    "Student profile with goal setting and mood tracking",
+    "Browse and search across all tips and categories"
+  ],
+  "category": "productivity",
+  "tags": [
+    "students",
+    "study",
+    "productivity",
+    "habits",
+    "motivation",
+    "self-improvement",
+    "education"
+  ],
+  "last_updated": "2026-05-12T03:40:47.640Z"
+}

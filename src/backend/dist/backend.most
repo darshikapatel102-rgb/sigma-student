@@ -1,0 +1,56 @@
+// Version: 1.0.0
+type DailyTip__352816517 =
+  {category : Interest__425563051; id : Nat; text : Text};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Goal__248138206 = {completed : Bool; id : Nat; text : Text};
+type HabitEntry__367064112 =
+  {date : Text; habits : [HabitKey__737500968]; mood : ?MoodScore__505304245};
+type HabitKey__737500968 =
+  {#practicedCommunication; #readSomething; #reviewedNotes; #studiedToday};
+type Interest__425563051 =
+  {
+    #beMoreConfident;
+    #betterGrades;
+    #communicationSkills;
+    #improveFocus;
+    #improveMemory;
+    #leadershipSkills;
+    #reduceStress;
+    #timeManagement
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type MoodScore__505304245 = Nat;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type StudentInternal__1030943628 =
+  {
+    var createdAt : Timestamp__413812948;
+    var goals : [Goal__248138206];
+    var gradeLevel : Text;
+    var habitLog : [HabitEntry__367064112];
+    id : UserId__1062011085;
+    var interests : [Interest__425563051];
+    var name : Text
+  };
+type Timestamp__413812948 = Int;
+type UserId__1062011085 = Principal;
+actor {
+  stable state : {var nextGoalId : Nat};
+  stable students :
+    {
+      var root :
+        Node__46230540<UserId__1062011085, StudentInternal__1030943628>;
+      var size : Nat__490723111
+    };
+  stable tips :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?DailyTip__352816517]];
+      var elementIndex : Nat__490723111
+    }
+};
